@@ -13,3 +13,16 @@ constexpr long long factorial(int number) noexcept{
 
     return result;
 }
+
+constexpr int gcd(int first, int second){
+    while(second != 0){
+        int temp = second;
+        second = first % second;
+        first = temp;
+    }
+    return first;
+}
+
+constexpr int lcm(int first, int second){
+    return (first * second) / gcd(first, second);
+}

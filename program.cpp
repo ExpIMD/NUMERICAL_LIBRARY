@@ -3,7 +3,6 @@
 
 int main(){
 
-    std::cout << factorial(2);
-
+    std::cout << noc(5, 10);
     return 0;
 }
