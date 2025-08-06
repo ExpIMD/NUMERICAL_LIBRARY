@@ -2,8 +2,12 @@
 #include <iostream>
 
 int main(){
+    const int LIMIT {100};
 
-    std::cout << IMD::MATH::gcd(-2, -10);
+    for(size_t i{0}; i < LIMIT; ++i){
+        if (IMD::MATH::is_prime(i))
+        std::cout << i << std::endl;
+    }
     
     return 0;
 }

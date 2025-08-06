@@ -1,4 +1,5 @@
 #include <stdexcept>
+#include <cmath>
 
 namespace IMD{
     namespace MATH{
@@ -30,6 +31,19 @@ namespace IMD{
                 return 0;
 
             return (first / gcd(first, second)) * second;
-        }        
+        }
+
+        constexpr bool is_prime(unsigned int number){
+            if (number < 2) return false;
+            if (number == 2 || number == 3) return true;
+            if (number % 2 == 0) return false;
+
+            for(size_t i {3}; i * i <= number; i += 2)
+                if (number % i == 0)
+                    return false;
+            return true;
+        }
+
+        
     }
 }
