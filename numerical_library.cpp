@@ -100,3 +100,30 @@ double IMD::MATH::pow(double base, int exponent){
             
     return result;
 }
+
+double IMD::MATH::Newton_root(double number, unsigned int degree, double epsilon){
+    if (degree <= 0)
+        throw std::invalid_argument("The degree must be a positive integer");
+
+    if (number < 0 && degree % 2 == 0)
+        throw std::invalid_argument("Cannot calculate even root of negative number");
+
+
+    double current {(number < 1) ? number : number / degree}; // Initial approximation
+    double previous {0.0};
+    
+    do {
+        previous = current;
+        current = ((degree - 1) * previous + number / pow(previous, degree - 1)) / degree;
+    } while (std::abs(current - previous) > epsilon);
+
+    return current;
+}
+
+double IMD::MATH::sqrt(double number, double epsilon){
+    return Newton_root(number, 2, epsilon)
+}
+
+double IMD::MATH::cbrt(double number, double epsilon){
+    return Newton_root(number, 3, epsilon)
+}

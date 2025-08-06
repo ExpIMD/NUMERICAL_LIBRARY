@@ -5,6 +5,8 @@
 
 namespace IMD{
     namespace MATH{
+        const double EPSILON{1e-8};
+
         constexpr unsigned long long factorial(unsigned int number) noexcept;
         
         constexpr unsigned int gcd(unsigned int first, unsigned int second);
@@ -19,7 +21,11 @@ namespace IMD{
 
         double pow(double base, int exponent);
 
+        double Newton_root(double number, unsigned int degree, double epsilon = EPSILON);
 
+        double sqrt(double number, double epsilon = EPSILON);
+
+        double cbrt(double number, double epsilon = EPSILON);
 
 
 

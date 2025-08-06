@@ -6,7 +6,7 @@ int main(){
 
     std::cout << "Hello, world!" << std::endl;
 
-    std::cout << IMD::MATH::pow(0, -3) << std::endl;
+    std::cout << IMD::MATH::Newton_root(3, 3) << std::endl;
 
     return 0;
 }
