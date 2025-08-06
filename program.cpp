@@ -3,6 +3,7 @@
 
 int main(){
 
-    std::cout << noc(5, 10);
+    std::cout << IMD::MATH::gcd(-2, -10);
+    
     return 0;
 }
