@@ -1,5 +1,6 @@
 #include <stdexcept>
 #include <cmath>
+#include <vector>
 
 namespace IMD{
     namespace MATH{
@@ -44,6 +45,23 @@ namespace IMD{
             return true;
         }
 
+        void prime_factorization(unsigned int number, std::vector<unsigned int>& factors){
+            factors.resize(0);
+
+            for (unsigned int i {2}; i * i <= number; ++i) {
+                while (number % i == 0) {
+                    factors.push_back(i);
+                    number /= i;
+                }
+            }
+            if (number > 1)
+                factors.push_back(number);
+        }
+
         
+
+
+
+
     }
 }
