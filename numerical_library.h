@@ -17,7 +17,7 @@ namespace IMD{
 
         void sieve_of_Eratosthenes(size_t limit, std::vector<unsigned int>& primes);
 
-        
+        double pow(double base, int exponent);
 
 
 

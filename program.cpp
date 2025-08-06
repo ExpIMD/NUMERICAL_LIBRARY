@@ -4,14 +4,9 @@
 int main(){
     const int LIMIT {100};
 
-    std::cout << "Hello, world!";
+    std::cout << "Hello, world!" << std::endl;
 
-    std::vector<unsigned int> result;
-
-    IMD::MATH::sieve_of_Eratosthenes(100, result);
-
-    for(auto x : result)
-        std::cout << x << " ";
+    std::cout << IMD::MATH::pow(0, -3) << std::endl;
 
     return 0;
 }
