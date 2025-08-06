@@ -4,10 +4,12 @@
 int main(){
     const int LIMIT {100};
 
-    for(size_t i{0}; i < LIMIT; ++i){
-        if (IMD::MATH::is_prime(i))
-        std::cout << i << std::endl;
-    }
-    
+    std::vector<unsigned int> result;
+
+    IMD::MATH::prime_factorization(100, result);
+
+    for(auto x : result)
+        std::cout << x << " ";
+
     return 0;
 }
