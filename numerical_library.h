@@ -15,7 +15,7 @@ namespace IMD{
 
         void prime_factorization(unsigned int number, std::vector<unsigned int>& factors);
 
-
+        void sieve_of_Eratosthenes(size_t limit, std::vector<unsigned int>& primes);
 
         
 

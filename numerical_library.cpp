@@ -1,5 +1,6 @@
 #include <stdexcept>
 #include <vector>
+#include <array>
 #include "numerical_library.h"
 
 namespace IMD{
@@ -58,7 +59,28 @@ namespace IMD{
                 factors.push_back(number);
         }
 
+        #include <vector>
 
+        void sieve_of_Eratosthenes(size_t limit, std::vector<unsigned int>& primes) {
+            if (limit < 2) return;
+        
+            primes.push_back(2);
+        
+            size_t size {(limit - 1) / 2};
+            std::vector<bool> is_prime(size, true);
+        
+            for (size_t p {3}; p <= limit; p += 2) {
+                if (p * p > limit) break;
+                if (is_prime[(p - 3) / 2])
+                    for (size_t multiple {p * p}; multiple <= limit; multiple += 2 * p)
+                        if (multiple >= 3)
+                            is_prime[(multiple - 3) / 2] = {false};
+            }
+        
+            for (size_t i {0}; i < size; ++i)
+                if (is_prime[i])
+                    primes.push_back(2 * i + 3);
+        }
 
         
 
